@@ -32,6 +32,31 @@ python3 peak_ctx.py \
 
 Output: one line per run with the number of tasks, mean / median / p90 / p99 / max of the per-task peak, calls per task, and the total server-side prompt / completion tokens.
 
+## Sample results
+
+Peak context per task on SWE-bench Verified (500 tasks), baseline vs. Subconscious, measured with this tool. All runs use FP8 weights served with SGLang; the baseline and Subconscious runs in each pair use the same model, chat template, and agent configuration.
+
+**Qwen3.6-27B, SWE-agent**: mean peak -27%, p90 -32%, max -36%
+
+```
+baseline [swe-agent]                     n=500  mean=  60.8k med=  56.9k p90=  94.7k p99= 143.6k max= 191.1k calls/task=81.9 prompt=1662M compl=9.9M
+subconscious [swe-agent]                 n=500  mean=  44.5k med=  41.3k p90=  64.0k p99= 102.7k max= 121.8k calls/task=90.0 prompt=1451M compl=10.8M
+```
+
+**Qwen3.8-27B, SWE-agent**: mean peak -13%, p90 -19%, p99 -22%
+
+```
+baseline [swe-agent]                     n=500  mean=  66.4k med=  57.4k p90= 115.0k p99= 184.7k max= 260.4k calls/task=66.4 prompt=1422M compl=19.9M
+subconscious [swe-agent]                 n=500  mean=  57.5k med=  51.7k p90=  93.2k p99= 143.2k max= 221.3k calls/task=70.8 prompt=1404M compl=21.5M
+```
+
+**Qwen3.8-27B, mini-swe-agent**: mean peak -10%, p99 -30%, max -43%
+
+```
+baseline [mini-swe-agent]                n=500  mean=  51.7k med=  44.5k p90=  89.7k p99= 171.6k max= 236.1k calls/task=46.5 prompt=940M compl=15.7M
+subconscious [mini-swe-agent]            n=500  mean=  46.4k med=  43.1k p90=  81.4k p99= 120.2k max= 134.3k calls/task=48.1 prompt=886M compl=16.3M
+```
+
 ## Methodology
 
 | | SWE-agent | mini-swe-agent |
