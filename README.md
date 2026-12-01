@@ -16,10 +16,10 @@ Example:
 python3 peak_ctx.py \
   path/to/SWE-agent/trajectories/<run_name> \
   path/to/mini-swe-agent/outputs/<run_name> \
-  --labels swe,mini --by-resolved
+  --by-resolved
 ```
 
-Output: one line per run with the number of tasks, mean / median / p90 / p99 / max of the per-task peak, calls per task, and the total server-side prompt / completion tokens.
+Each run is labeled by its directory name (override with `--labels`, one comma-separated label per run, in order). Output: one line per run with the number of tasks, mean / median / p90 / p99 / max of the per-task peak, calls per task, and the total server-side prompt / completion tokens.
 
 ## Methodology
 
