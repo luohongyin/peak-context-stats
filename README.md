@@ -10,16 +10,27 @@ python3 peak_ctx.py RUN_DIR [RUN_DIR ...] \
     [--csv per_task.csv] [--json out.json] [--workers 32]
 ```
 
-Example:
+You can pass any number of run directories; each one is summarized separately, so runs can be compared side by side. `--labels` gives each run a short name in the output, as a comma-separated list in the same order as the run directories (one label per run). Without `--labels`, each run is labeled by its directory name.
+
+Example: comparing a baseline run with a Subconscious run on SWE-agent:
 
 ```bash
 python3 peak_ctx.py \
-  path/to/SWE-agent/trajectories/<run_name> \
-  path/to/mini-swe-agent/outputs/<run_name> \
-  --by-resolved
+  path/to/SWE-agent/trajectories/<baseline_run> \
+  path/to/SWE-agent/trajectories/<subconscious_run> \
+  --labels baseline,subconscious --by-resolved
 ```
 
-Each run is labeled by its directory name (override with `--labels`, one comma-separated label per run, in order). Output: one line per run with the number of tasks, mean / median / p90 / p99 / max of the per-task peak, calls per task, and the total server-side prompt / completion tokens.
+Example: the same comparison on mini-swe-agent:
+
+```bash
+python3 peak_ctx.py \
+  path/to/mini-swe-agent/outputs/<baseline_run> \
+  path/to/mini-swe-agent/outputs/<subconscious_run> \
+  --labels baseline,subconscious --by-resolved
+```
+
+Output: one line per run with the number of tasks, mean / median / p90 / p99 / max of the per-task peak, calls per task, and the total server-side prompt / completion tokens.
 
 ## Methodology
 
